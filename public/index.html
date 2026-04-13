@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RTO Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-wrapper">
+        <div class="login-box">
+            <div class="sidebar-header" style="justify-content:center; border:none; margin-bottom: 20px;">
+                <h2><i class="fa-solid fa-car-side"></i> RTO Admin Login</h2>
+            </div>
+            <form id="loginForm">
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label>Username</label>
+                    <input type="text" id="loginUser" required style="width: 100%;">
+                </div>
+                <div class="form-group" style="margin-bottom: 24px;">
+                    <label>Password</label>
+                    <input type="password" id="loginPass" required style="width: 100%;">
+                </div>
+                <button type="submit" class="btn primary-btn" style="width: 100%; justify-content: center;">Sign In</button>
+                <div id="loginError" style="color: var(--danger); text-align: center; margin-top: 15px; display: none; font-size: 0.875rem;">Invalid credentials</div>
+            </form>
+        </div>
+    </div>
+
+    <div class="dashboard" id="mainDashboard" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fa-solid fa-car-side"></i> RTO Admin</h2>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <!-- Dynamically generated navigation links -->
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-nav">
+                <div class="header-title">
+                    <h1 id="pageTitle">Dashboard</h1>
+                    <p id="pageSubtitle">Manage system records</p>
+                </div>
+                <div class="user-profile" id="userProfileBtn" style="cursor: pointer; position: relative;">
+                    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                    <span>Admin Officer</span>
+                    <i class="fa-solid fa-chevron-down" style="font-size: 0.8rem; margin-left: 5px;"></i>
+                    
+                    <!-- Dropdown -->
+                    <div class="profile-dropdown" id="profileDropdown" style="display: none;">
+                        <div class="dropdown-header">
+                            <strong id="dropdownName">Admin Officer</strong>
+                            <span id="dropdownRole" style="display:block; font-size: 0.8rem; color: var(--text-muted);">Role</span>
+                        </div>
+                        <ul class="dropdown-links">
+                            <li onclick="alert('Profile details modal goes here!')"><i class="fa-solid fa-id-card"></i> Profile Details</li>
+                            <li onclick="alert('Settings UI goes here!')"><i class="fa-solid fa-gear"></i> Settings</li>
+                            <li class="logout-link" id="logoutBtn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Log Out</li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <div class="table-controls">
+                    <button id="addBtn" class="btn primary-btn"><i class="fa-solid fa-plus"></i> Add New Record</button>
+                    <div class="search-box">
+                        <i class="fa-solid fa-search"></i>
+                        <input type="text" placeholder="Search..." id="searchInput">
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table id="dataTable">
+                        <thead>
+                            <tr id="tableHead">
+                                <!-- Dynamic headers -->
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <!-- Dynamic rows -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for Create/Edit -->
+    <div id="formModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Add Record</h3>
+                <span class="close-btn" id="closeModal">&times;</span>
+            </div>
+            <form id="recordForm">
+                <div class="modal-body">
+                    <div id="formFields" class="form-grid">
+                        <!-- Dynamic fields -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn secondary-btn" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn primary-btn" id="saveBtn">Save Record</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
